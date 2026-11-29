@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ err.code }}{% endblock %}
+{% macro body() %}
+<div class="auth-card glass center">
+  <div class="err-code">{{ err.code }}</div>
+  <h1>{{ err.name }}</h1>
+  <p class="muted">{{ err.description }}</p>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</div>
+{% endmacro %}
+{% block content %}{{ body() }}{% endblock %}
+{% block auth %}{{ body() }}{% endblock %}

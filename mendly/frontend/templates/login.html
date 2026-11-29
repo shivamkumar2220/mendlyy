@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth %}
+<div class="auth-card glass">
+  <div class="brand big">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="44" height="44">
+    <span>Mendly</span>
+  </div>
+  <p class="tagline">Spot it. Report it. <em>Mended.</em></p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Email
+      <input class="neu-in" type="email" name="email" value="{{ email }}" required maxlength="254" autocomplete="username" autofocus>
+    </label>
+    <label>Password
+      <input class="neu-in" type="password" name="password" required maxlength="200" autocomplete="current-password">
+    </label>
+    <button class="btn btn-primary">Sign in</button>
+  </form>
+  <p class="muted center">New student? <a href="{{ url_for('register') }}">Create an account</a></p>
+  <details class="demo">
+    <summary>Demo accounts</summary>
+    <p>Password for all: <code>mendly-demo-123</code> (unless changed in <code>.env</code>)</p>
+    <ul>
+      <li><code>aisha@campus.edu</code>: student</li>
+      <li><code>ravi@campus.edu</code>: staff</li>
+      <li><code>admin@campus.edu</code>: staff + admin</li>
+    </ul>
+  </details>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block auth %}
+<div class="auth-card glass">
+  <div class="brand big">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="44" height="44">
+    <span>Mendly</span>
+  </div>
+  <p class="tagline">Student sign-up. Staff accounts are created by an admin.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Full name
+      <input class="neu-in" name="name" value="{{ form.get('name', '') }}" required minlength="2" maxlength="80">
+    </label>
+    <label>Campus email
+      <input class="neu-in" type="email" name="email" value="{{ form.get('email', '') }}" required maxlength="254" autocomplete="username">
+    </label>
+    <label>Password <small class="muted">(8+ characters)</small>
+      <input class="neu-in" type="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password">
+    </label>
+    <button class="btn btn-primary">Create account</button>
+  </form>
+  <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}
