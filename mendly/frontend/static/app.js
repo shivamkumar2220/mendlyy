@@ -32,6 +32,21 @@ requestAnimationFrame(() => {
   });
 });
 
+// --- Donut chart: ring segments come from the legend's counts and dot colours
+document.querySelectorAll("[data-donut]").forEach((ring) => {
+  const items = [...document.querySelectorAll(`#${ring.dataset.donut} li[data-n]`)];
+  const total = items.reduce((sum, li) => sum + Number(li.dataset.n), 0);
+  if (!total) return;                       // empty state keeps the neutral CSS ring
+  let acc = 0;
+  const stops = items.map((li) => {
+    const color = getComputedStyle(li.querySelector(".dot")).backgroundColor;
+    const from = (acc / total) * 100;
+    acc += Number(li.dataset.n);
+    return `${color} ${from}% ${(acc / total) * 100}%`;
+  });
+  ring.style.background = `conic-gradient(${stops.join(", ")})`;
+});
+
 // --- Staff dropdowns: status / urgency / assignee save instantly ---------
 document.querySelectorAll("select[data-field]").forEach((select) => {
   let previous = select.value;

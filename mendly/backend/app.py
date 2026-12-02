@@ -309,7 +309,8 @@ def api_similar():
 @app.route("/assistant")
 @login_required
 def quick_fix():
-    """Quick-fix assistant: semantic search over knowledge_base/ (no external AI API)."""
+    """Quick-fix assistant (RAG): semantic search over knowledge_base/, then Gemini writes the
+    answer from those guides when GEMINI_API_KEY is set (ai_search/assistant.py)."""
     question = (request.args.get("q") or "").strip()[:300]
     result = assistant.ask(question) if len(question) >= 3 else None
     return render_template("assistant.html", question=question, result=result)

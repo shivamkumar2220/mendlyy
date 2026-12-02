@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8b1538">
   <title>{% block title %}Mendly{% endblock %} · Mendly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 {# Jinja escapes every {{ value }} automatically, so user text can't inject HTML. #}
-<body data-csrf="{{ csrf_token }}">
-  <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+<body data-csrf="{{ csrf_token }}" class="{{ 'is-app' if user else 'is-auth' }}">
 
   {% if user %}
   <div class="shell">
-    <aside class="sidebar glass">
+    <aside class="sidebar">
       <a class="brand" href="{{ url_for('dashboard') }}">
-        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="34" height="34">
-        <span>Mendly</span>
+        <img class="brand-mark" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="40" height="40">
+        <span class="brand-text">Mendly<small>Report · Resolve · Improve</small></span>
       </a>
-      <nav>
+      <nav aria-label="Main">
         <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">
           <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
           {{ 'All reports' if user.role == 'resolver' else 'My reports' }}
@@ -42,32 +42,45 @@
         </a>
         {% endif %}
       </nav>
-      <div class="me neu-in">
-        <div class="avatar">{{ user.name[:1] }}</div>
-        <div class="me-text">
-          <strong>{{ user.name }}</strong>
-          <small>{{ 'Staff · resolver' if user.role == 'resolver' else 'Student · reporter' }}</small>
-        </div>
+      <div class="sidebar-foot">
         <form method="post" action="{{ url_for('logout') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-          <button class="icon-btn" title="Log out" aria-label="Log out">
+          <button class="nav-btn" title="Log out" aria-label="Log out">
             <svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>
+            <span>Log out</span>
           </button>
         </form>
       </div>
+      <img class="sidebar-art" src="{{ url_for('static', filename='galgotias-building.jpg') }}" alt="" aria-hidden="true">
     </aside>
-    <main class="main">
-      {% include "_flash.html" %}
-      {% block content %}{% endblock %}
-    </main>
+
+    <div class="main-col">
+      <header class="topbar">
+        <p class="workspace">
+          <img class="uni-logo" src="{{ url_for('static', filename='galgotias-logo.png') }}" alt="Galgotias University" width="632" height="167">
+          <span class="workspace-sep" aria-hidden="true"></span>
+          <span class="workspace-label">{{ 'Staff workspace' if user.role == 'resolver' else 'Student space' }}</span>
+        </p>
+        <div class="me">
+          <div class="avatar">{{ user.name[:1] }}</div>
+          <div class="me-text">
+            <strong>{{ user.name }}</strong>
+            <small>{{ 'Staff · resolver' if user.role == 'resolver' else 'Student · reporter' }}{{ ' · admin' if user.is_admin }}</small>
+          </div>
+        </div>
+      </header>
+      <main class="main">
+        {% include "_flash.html" %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
   </div>
   {% else %}
   <main class="auth">
-    {% include "_flash.html" %}
     {% block auth %}{% endblock %}
   </main>
   {% endif %}
 
-  <div id="toast" class="toast glass" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

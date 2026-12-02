@@ -26,7 +26,9 @@ import numpy as np
 from ai_search import embeddings, gemini
 
 KB_PATH = Path(__file__).resolve().parent / "knowledge_base"
-SIMILARITY_THRESHOLD = 0.40       # CampusFix value for MiniLM: below this, we say we don't know
+SIMILARITY_THRESHOLD = 0.32       # MiniLM: below this, we say we don't know. (CampusFix used 0.40,
+                                  # but short questions like "my wifi is not working" scored 0.34
+                                  # for the right guide; wrong guides stay below ~0.30.)
 TFIDF_THRESHOLD = 0.16            # fallback scores run lower; tuned on sample questions
 CHUNK_SIZE, OVERLAP = 500, 50     # CampusFix chunking
 

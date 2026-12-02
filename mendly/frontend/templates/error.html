@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ err.code }}{% endblock %}
 {% macro body() %}
-<div class="auth-card glass center">
+<div class="auth-card glass center error-card">
+  <img class="brand-mark" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="52" height="52">
   <div class="err-code">{{ err.code }}</div>
   <h1>{{ err.name }}</h1>
   <p class="muted">{{ err.description }}</p>
@@ -9,4 +10,4 @@
 </div>
 {% endmacro %}
 {% block content %}{{ body() }}{% endblock %}
-{% block auth %}{{ body() }}{% endblock %}
+{% block auth %}<div class="auth-center">{% include "_flash.html" %}{{ body() }}</div>{% endblock %}

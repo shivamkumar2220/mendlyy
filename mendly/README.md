@@ -99,7 +99,7 @@ While a student types a report, the form sends the text to `/api/similar`. The s
 The student can tap **Affects me too** instead of filing a duplicate. Staff see a **Possibly the same incident** panel on every report.
 
 ### 4. Quick-fix assistant (`/assistant`)
-Students describe a problem in their own words. The question is embedded with MiniLM, searched against the chunked `ai_search/knowledge_base/*.txt` guides with a FAISS inner-product index, and any guide scoring ≥ 0.40 is shown: its steps, causes, safety note and escalation advice. If `GEMINI_API_KEY` is set, Gemini (`gemini-3.5-flash-lite`, same as CampusFix) also writes a short answer using **only** those guides. It's never called for off-topic questions, it's limited to 10 calls a minute, and any error falls back to the guide's steps. The best-matching guide is also shown right after a report is submitted ("While you wait").
+Students describe a problem in their own words. The question is embedded with MiniLM, searched against the chunked `ai_search/knowledge_base/*.txt` guides with a FAISS inner-product index, and any guide scoring ≥ 0.32 is shown: its steps, causes, safety note and escalation advice. If `GEMINI_API_KEY` is set, Gemini (`gemini-3.5-flash-lite`, same as CampusFix) also writes a short answer using **only** those guides. It's never called for off-topic questions, it's limited to 10 calls a minute, and any error falls back to the guide's steps. The best-matching guide is also shown right after a report is submitted ("While you wait").
 
 To add a guide, drop a `.txt` file in `ai_search/knowledge_base/` in the same format (`Document:`, `Category:`, `Problem:`, `Possible Causes:`, `Troubleshooting Steps:`, `Escalation:`, `Important:`) and restart the app.
 
